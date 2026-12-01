@@ -1,6 +1,6 @@
 # abugent
 
-A small Claude Code plugin with four everyday skills and four MCP servers.
+A small Claude Code plugin with four everyday skills and five MCP servers.
 
 ## Skills
 
@@ -21,6 +21,7 @@ Claude picks the right skill automatically from your request.
 | `context7` | Fetches up-to-date library documentation. |
 | `chrome-devtools` | Debugs pages and checks performance in Chrome. |
 | `shadcn` | Searches and adds shadcn/ui components. |
+| `next-devtools` | Inspects and debugs Next.js apps. |
 
 They run via `npx`, so Node.js is required.
 
