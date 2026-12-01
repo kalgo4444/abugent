@@ -1,6 +1,8 @@
 # abugent
 
-A small Claude Code plugin with five everyday skills.
+A small Claude Code plugin with four everyday skills and four MCP servers.
+
+## Skills
 
 | Skill | What it does |
 | --- | --- |
@@ -9,15 +11,24 @@ A small Claude Code plugin with five everyday skills.
 | `markitdown` | Converts documents to clean Markdown. |
 | `security-audit` | Finds and reports security vulnerabilities in code. |
 
-## Install
+Claude picks the right skill automatically from your request.
 
-Requires Claude Code 2.1.275 or later:
+## MCP servers
+
+| Server | What it does |
+| --- | --- |
+| `playwright` | Controls a browser for automation and testing. |
+| `context7` | Fetches up-to-date library documentation. |
+| `chrome-devtools` | Debugs pages and checks performance in Chrome. |
+| `shadcn` | Searches and adds shadcn/ui components. |
+
+They run via `npx`, so Node.js is required.
+
+## Install
 
 ```
 /plugin install abugent --marketplace kalgo4444/abugent
 ```
-
-Claude picks the right skill automatically from your request.
 
 ## License
 
