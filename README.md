@@ -8,7 +8,6 @@ A small Claude Code plugin with five everyday skills.
 | `geradot` | Reviews important decisions with Herodotus's two-state method. |
 | `markitdown` | Converts documents to clean Markdown. |
 | `security-audit` | Finds and reports security vulnerabilities in code. |
-| `write-email` | Writes short, ready-to-send emails. |
 
 ## Install
 
