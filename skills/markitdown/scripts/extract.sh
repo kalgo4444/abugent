@@ -2,7 +2,7 @@
 # extract.sh FILE
 # Dump the readable content of .docx / .pptx / .xlsx / .epub / .html files
 # as Markdown-ish text, using only unzip, sed, awk, tr (no Python).
-# Claude cleans this up into the final .md file.
+# The agent cleans this up into the final .md file.
 set -eu
 
 f=${1:?usage: extract.sh FILE}

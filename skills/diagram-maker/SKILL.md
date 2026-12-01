@@ -5,7 +5,7 @@ description: Create SVG/HTML or Excalidraw diagrams for concepts, architecture, 
 
 # Diagram Maker
 
-Create diagrams as artifacts, not prose. Choose one output mode:
+Create diagrams as files, not prose. Choose one output mode:
 
 - `clean-svg`: educational concepts, physical systems, processes, lifecycle, simple data flow.
 - `architecture-svg`: software/cloud/infra topology, services, databases, queues, trust zones.

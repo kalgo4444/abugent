@@ -5,14 +5,14 @@ description: Convert an uploaded or attached file (PDF, Word .docx, PowerPoint .
 
 # File → Markdown
 
-Turn the user's file into a faithful `.md` file, the way Microsoft's MarkItDown does, but using only Claude's own file reading plus `unzip`/`sed`/`awk`. The output is meant for LLMs and text tools: keep **structure and every bit of content**, not visual layout.
+Turn the user's file into a faithful `.md` file, the way Microsoft's MarkItDown does, but using only your own file reading plus `unzip`/`sed`/`awk`. The output is meant for LLMs and text tools: keep **structure and every bit of content**, not visual layout.
 
 ## Workflow
 
 1. **Find the file.** Uploaded files usually sit in `/mnt/user-data/uploads/` (claude.ai) or are given as a path. If several files were uploaded and the user didn't say which, convert all of them, one `.md` each.
 2. **Pick the method** from the table below by extension (run `file <path>` if the extension is missing or looks wrong).
 3. **Write the Markdown** following the output rules.
-4. **Save** as `<original-name>.md` (e.g. `report.pdf` → `report.md`) where the user asked; otherwise in `/mnt/user-data/outputs/` if that folder exists, otherwise next to the input file. For long documents, write the file in parts (first part with the Write tool, then append) rather than holding everything in one message.
+4. **Save** as `<original-name>.md` (e.g. `report.pdf` → `report.md`) where the user asked; otherwise in `/mnt/user-data/outputs/` if that folder exists, otherwise next to the input file. For long documents, write the file in parts (first part with your file-writing tool, then append) rather than holding everything in one message.
 5. **Deliver.** If a file-sharing tool exists (`present_files`, `SendUserFile`), send the `.md` with it. Reply with one or two lines: what was converted, and anything that could not be (scanned pages, charts, password protection). Don't paste the whole Markdown into the chat — the file is the deliverable.
 
 ## Method per format
@@ -21,7 +21,7 @@ Turn the user's file into a faithful `.md` file, the way Microsoft's MarkItDown 
 
 | Format | How |
 |---|---|
-| **PDF** | Read the file with the Read tool (use `pages`, at most 20 per call, for long PDFs). You see the real page, so rebuild headings, lists and tables from the layout. For scanned pages, transcribe the text you see (this is the OCR step). |
+| **PDF** | Read the file with your file-reading tool, in page ranges for long PDFs (at most 20 per call if it takes `pages`). You see the real page, so rebuild headings, lists and tables from the layout. For scanned pages, transcribe the text you see (this is the OCR step). If it cannot open PDFs, use `pdftotext -layout` when installed, otherwise tell the user. |
 | **.docx** | `extract.sh`. Map `[style=Title]`/`[style=Heading1..6]` to `#`..`######`, `[list lvl=N]` to a list item indented 2 spaces per level (numbered if the original text looks numbered), `[link rIdN: text]` to `[text](url)` using the id list at the top, `[table]` rows to a GFM table with a `| --- |` separator after the first row. Footnotes/endnotes go at the end. |
 | **.pptx** | `extract.sh`. Each `@@ slide N` becomes `<!-- Slide number: N -->`, the `[TITLE]` line becomes `# title`, `[lvl=N]` lines become nested bullets, `[image alt: …]` becomes `![…](image)`, `[notes]` become a `### Notes:` section under that slide. |
 | **.xlsx** | `extract.sh` already prints a `## SheetName` + table per sheet; use it as is (an empty header cell just means that column has no title in the sheet). Numbers like `45291` in a date column are Excel dates (days since 1899-12-30) — convert them to `YYYY-MM-DD`. |
