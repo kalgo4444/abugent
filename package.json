@@ -1,0 +1,9 @@
+{
+  "name": "abugent",
+  "version": "1.4.0",
+  "description": "Skills from kalgo4444",
+  "type": "module",
+  "main": ".opencode/plugins/abugent.js",
+  "repository": "github:kalgo4444/abugent",
+  "license": "MIT"
+}
