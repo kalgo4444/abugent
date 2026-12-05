@@ -1,0 +1,11 @@
+{
+	"permissions": {
+		"allow": [],
+		"ask": [],
+		"deny": [
+			"Bash(rm -rf *)",
+			"Bash(rm -fr *)",
+			"Read(.env)"
+		]
+	}
+}
