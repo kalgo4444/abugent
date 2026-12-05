@@ -24,7 +24,7 @@ V2 (2.0.4+):
 { "plugins": ["abugent@git+https://github.com/kalgo4444/abugent.git"] }
 ```
 
-Verify: `use skill tool to list skills`. MCP servers are not loaded by the plugin; copy them from `.mcp.json` into the `mcp` section of `opencode.json`.
+Verify: `use skill tool to list skills`. The plugin also registers the MCP servers from `.mcp.json`; servers with the same name in your config take precedence. Check with `opencode mcp list`.
 
 For a local V2 installation, configure the repository directory containing
 `index.js`. OpenCode 2.0.4 and 2.0.7 reject a configured direct JavaScript-file

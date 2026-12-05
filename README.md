@@ -1,6 +1,6 @@
 # abugent
 
-A small Claude Code plugin with four everyday skills and five MCP servers.
+A small AI Agents plugin with four everyday skills and five MCP servers.
 
 ## Skills
 
@@ -35,20 +35,9 @@ They run via `npx`, so Node.js is required.
 
 Add to `opencode.json`, then restart OpenCode.
 
-V1:
-
-```json
-{ "plugin": ["abugent@git+https://github.com/kalgo4444/abugent.git"] }
-```
-
-V2 (2.0.4+):
-
 ```json
 { "plugins": ["abugent@git+https://github.com/kalgo4444/abugent.git"] }
 ```
-
-Verify: `use skill tool to list skills`. MCP servers are not loaded by the plugin; copy them from `.mcp.json` into the `mcp` section of `opencode.json`.
-
 ## License
 
 MIT

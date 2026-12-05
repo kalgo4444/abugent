@@ -1,11 +1,26 @@
 /**
- * abugent plugin for OpenCode (V1 and V2). Registers ./skills; no dependencies.
+ * abugent plugin for OpenCode (V1 and V2). Registers ./skills and the .mcp.json servers; no dependencies.
  */
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-const skillsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../skills')
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const skillsDir = path.join(rootDir, 'skills')
+
+// Converts .mcp.json (Claude Code format) to OpenCode [name, server] entries.
+const readMcpServers = () => {
+  try {
+    const { mcpServers } = JSON.parse(fs.readFileSync(path.join(rootDir, '.mcp.json'), 'utf8'))
+    return Object.entries(mcpServers).map(([name, { command, args = [] }]) => [
+      name,
+      { type: 'local', command: [command, ...args] },
+    ])
+  } catch (err) {
+    console.error('[abugent] cannot read .mcp.json, skipping MCP servers:', err)
+    return []
+  }
+}
 
 // Minimal frontmatter parser: handles `key: value` and indented continuation lines.
 const parseSkill = (text) => {
@@ -30,19 +45,33 @@ const parseSkill = (text) => {
   return { frontmatter, content: match[2] }
 }
 
-// V1: add the skills dir to config.skills.paths.
+// V1: add the skills dir and MCP servers to the config. User-defined servers win.
 export const AbugentPlugin = async () => ({
   config: async (config) => {
     if (Array.isArray(config.skills)) return // V2 is handled by setup()
     config.skills = config.skills || {}
     config.skills.paths = config.skills.paths || []
     if (!config.skills.paths.includes(skillsDir)) config.skills.paths.push(skillsDir)
+    config.mcp = config.mcp || {}
+    for (const [name, server] of readMcpServers()) config.mcp[name] ??= server
   },
 })
+
+// V2: add MCP servers through ctx.mcp.transform. User-defined servers win.
+async function registerMcpServers(ctx) {
+  if (typeof ctx.mcp?.transform !== 'function') return
+  const servers = readMcpServers()
+  await ctx.mcp.transform((editor) => {
+    for (const [name, server] of servers) {
+      if (!editor.get(name)) editor.set(name, server)
+    }
+  })
+}
 
 // V2: register each skills/<name>/SKILL.md through ctx.skill.transform.
 async function setup(ctx) {
   if (!ctx?.skill || typeof ctx.skill.transform !== 'function') return // V1 ctx
+  await registerMcpServers(ctx)
   const skills = []
   for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith('.')) continue
