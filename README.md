@@ -1,4 +1,4 @@
-# abugent
+# Abugent AI Plugin
 
 A small AI Agents plugin with seven everyday skills and five MCP servers.
 
