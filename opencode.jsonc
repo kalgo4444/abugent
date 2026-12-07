@@ -78,11 +78,6 @@
       "action": "shell",
       "resource": "rm -fr *",
       "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "git push *",
-      "effect": "deny"
     }
   ]
 }
