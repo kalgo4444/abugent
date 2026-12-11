@@ -23,8 +23,6 @@ Claude picks the right skill automatically from your request.
 | `playwright` | Controls a browser for automation and testing. |
 | `context7` | Fetches up-to-date library documentation. |
 | `chrome-devtools` | Debugs pages and checks performance in Chrome. |
-| `shadcn` | Searches and adds shadcn/ui components. |
-| `next-devtools` | Inspects and debugs Next.js apps. |
 
 They run via `npx`, so Node.js is required.
 
