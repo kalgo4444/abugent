@@ -14,18 +14,6 @@ A small AI Agents plugin with seven everyday skills and five MCP servers.
 | `security-audit` | Finds and reports security vulnerabilities in code. |
 | `thermo-nuclear-code-quality-review` | Runs a very strict maintainability review. |
 
-Claude picks the right skill automatically from your request.
-
-## MCP servers
-
-| Server | What it does |
-| --- | --- |
-| `playwright` | Controls a browser for automation and testing. |
-| `context7` | Fetches up-to-date library documentation. |
-| `chrome-devtools` | Debugs pages and checks performance in Chrome. |
-
-They run via `npx`, so Node.js is required.
-
 ## Install
 
 ```

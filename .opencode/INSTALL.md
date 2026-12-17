@@ -12,12 +12,6 @@ OpenCode V2 requires version 2.0.4 or later.
 
 Add to `opencode.json`, then restart OpenCode.
 
-V1:
-
-```json
-{ "plugin": ["abugent@git+https://github.com/kalgo4444/abugent.git"] }
-```
-
 V2 (2.0.4+):
 
 ```json
