@@ -20,16 +20,6 @@
       "action": "read",
       "resource": ".env",
       "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "rm -rf *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "rm -fr *",
-      "effect": "deny"
     }
   ],
   "mcp": {
